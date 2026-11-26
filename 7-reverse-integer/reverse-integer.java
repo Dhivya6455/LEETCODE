@@ -1,14 +1,24 @@
 class Solution {
     public int reverse(int x) {
-        long rev =0;
-        
-        while(x!=0){
-            rev=rev*10+x%10;
-            x/=10;
+        String s = String.valueOf(x);
+        String str = "";
+
+        for(int i = s.length()-1; i >= 0; i--) {
+            if(Character.isDigit(s.charAt(i))) {
+                str += s.charAt(i);
+            }
         }
-         if(rev<Integer.MIN_VALUE || rev>Integer.MAX_VALUE){
+
+        long rev = Long.parseLong(str);
+
+        if(x < 0) {
+            rev = -rev;
+        }
+
+        if(rev > Integer.MAX_VALUE || rev < Integer.MIN_VALUE) {
             return 0;
         }
+
         return (int)rev;
     }
 }
